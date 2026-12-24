@@ -1,13 +1,11 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="Sổ điểm"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}</style><title>Sổ điểm của YUU</title>
 <meta name="claude:search" content="Sổ chấm điểm mỗi ngày theo hoạt động có trọng số, tổng kết tuần, tháng và bài kiểm tra tháng. Daily habit score tracker with weekly and monthly summary, cute pastel style, Vietnamese.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#fff3b0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
 /* layout: mobile column, tabs: hôm nay / tuần / tháng / cài đặt */
-:root{--bg:#eaf6ff;--card:#fff;--ink:#2b2a5c;--mute:#66668f;--line:#d5e6f7;--pink:#ff6fa5;--sun:#ffd34e;--mint:#43cfa0;--soft:#fff0f6;--onpink:#2b0f1d}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191834;--card:#25244a;--ink:#f1efff;--mute:#aeadd6;--line:#3b3a6b;--soft:#3a2748;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#191834;--card:#25244a;--ink:#f1efff;--mute:#aeadd6;--line:#3b3a6b;--soft:#3a2748;color-scheme:dark}
+:root{--bg:#fff3b0;--card:#fff;--ink:#4a1d63;--mute:#7a5590;--line:#ffd6ea;--pink:#ff4f9a;--sun:#ffd000;--mint:#14d9a5;--soft:#ffe0ef;--onpink:#2d0318;color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:500 15px/1.45 Nunito,system-ui,sans-serif}
 .wrap{max-width:460px;margin:auto;padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
@@ -33,6 +31,13 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink);flex:none}
 .cal button b{display:block;font-size:13px}
 .g3{background:var(--mint)!important;color:#08301f}.g2{background:var(--sun)!important;color:#3d2d00}.g1{background:var(--soft)!important}
 .check{display:flex;gap:10px;align-items:center}
+html{background:#fff3b0}
+body{background:linear-gradient(180deg,#fff3b0,#ffd3e8 45%,#c6f3ff) fixed;min-height:100vh}
+.card{border:3px solid #fff;box-shadow:0 6px 0 #ff9cc8}
+.hero{background:linear-gradient(135deg,#fff,#fff0a8)}
+.bar i{background:linear-gradient(90deg,#14d9a5,#35c8ff)}
+h1{color:#d6196f}
+input{background:#fff8fc}
 </style>
 </head><body><div class="wrap">
   <div class="row"><h1 class="grow">Sổ điểm của YUU ✏️</h1><span class="mute" id="status">Đang mở sổ…</span></div>
