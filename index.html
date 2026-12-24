@@ -1,0 +1,198 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="Sổ điểm"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}</style><title>Sổ điểm của YUU</title>
+<meta name="claude:search" content="Sổ chấm điểm mỗi ngày theo hoạt động có trọng số, tổng kết tuần, tháng và bài kiểm tra tháng. Daily habit score tracker with weekly and monthly summary, cute pastel style, Vietnamese.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* layout: mobile column, tabs: hôm nay / tuần / tháng / cài đặt */
+:root{--bg:#eaf6ff;--card:#fff;--ink:#2b2a5c;--mute:#66668f;--line:#d5e6f7;--pink:#ff6fa5;--sun:#ffd34e;--mint:#43cfa0;--soft:#fff0f6;--onpink:#2b0f1d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191834;--card:#25244a;--ink:#f1efff;--mute:#aeadd6;--line:#3b3a6b;--soft:#3a2748;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#191834;--card:#25244a;--ink:#f1efff;--mute:#aeadd6;--line:#3b3a6b;--soft:#3a2748;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.45 Nunito,system-ui,sans-serif}
+.wrap{max-width:460px;margin:auto;padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
+h1,h2,.big{font-family:'Baloo 2',Nunito,sans-serif;margin:0;line-height:1.2}
+h1{font-size:22px}h2{font-size:17px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:7px 11px;font-weight:800;min-height:40px}
+button.on{background:var(--pink);border-color:var(--pink);color:var(--onpink)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input,select{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:7px 9px;min-width:0;width:100%}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink);flex:none}
+.card{background:var(--card);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center}.row>.grow{flex:1;min-width:0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hero{flex-direction:row;align-items:center;gap:14px}
+.big{font-size:44px}.mute{color:var(--mute);font-size:13px}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:9px}
+.act{border-top:2px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:7px}
+.act input{width:74px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{padding:2px 0;min-height:46px;font-size:12px;border-radius:12px;line-height:1.25}
+.cal button b{display:block;font-size:13px}
+.g3{background:var(--mint)!important;color:#08301f}.g2{background:var(--sun)!important;color:#3d2d00}.g1{background:var(--soft)!important}
+.check{display:flex;gap:10px;align-items:center}
+</style>
+</head><body><div class="wrap">
+  <div class="row"><h1 class="grow">Sổ điểm của YUU ✏️</h1><span class="mute" id="status">Đang mở sổ…</span></div>
+  <div class="tabs" id="tabs"></div>
+  <main id="view" style="display:flex;flex-direction:column;gap:12px"></main>
+</div>
+<script>
+const DEF={acts:[
+ {id:'draw',name:'🎨 Tập vẽ',target:240,w:4},
+ {id:'eng',name:'📚 Tiếng Anh',target:120,w:2},
+ {id:'gym',name:'🤸 Thể dục',target:10,w:1},
+ {id:'manga',name:'📖 Đọc manga',target:30,w:1},
+ {id:'clip',name:'🎬 Clip kênh xăm',target:60,w:1},
+ {id:'script',name:'🌞 Kịch bản The Sun Seekers',target:60,w:1},
+ {id:'tattoo',name:'🖋️ Tập xăm (ngày có tập)',target:120,w:4,optional:true}],testShare:30};
+const STEPS=[['sketch','Phác thảo xong toàn bộ',2],['line','Đi nét sạch, đều, kín',4],['fill','Đổ đen, hiệu ứng nền',1],['export','Rà lỗi và xuất file hoàn chỉnh',1]];
+let S={config:structuredClone(DEF),days:{},tests:{}},col=null,ready=false,tab='day';
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,D=s=>new Date(s+'T12:00');
+const addDays=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+let sel=iso(new Date()),month=sel.slice(0,7),seenToday=sel;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fmt=n=>(Math.round(n*10)/10).toLocaleString('vi-VN');
+const vn=s=>{const d=D(s);return ['CN','T2','T3','T4','T5','T6','T7'][d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1)};
+
+function day(k){const e=S.days[k];const t=D(k).getDay()===0?'rest':'normal';
+ return Object.assign({type:t,mins:{},bonus:[],tattooOn:false},e?structuredClone(e):{})}
+function acts(k,e){return (k<iso(new Date())&&e.acts)?e.acts:S.config.acts}
+function score(k){const e=day(k),bonus=Math.min(1,e.bonus.length*.5);
+ if(e.type==='client')return 5+bonus;
+ if(e.type==='rest')return bonus;
+ let got=0,all=0;for(const a of acts(k,e)){if(a.optional&&!e.tattooOn)continue;all+=a.w;got+=a.w*Math.min(1,(e.mins[a.id]||0)/a.target)}
+ return (all?10*got/all:0)+bonus}
+function start(){return Object.keys(S.days).sort()[0]||iso(new Date())}
+function period(from,to){const t=iso(new Date());let sum=0,n=0,extra=0;
+ for(let k=from;k<=to&&k<=t;k=addDays(k,1)){const e=S.days[k];if(k<start()||(k===t&&!e))continue;
+  if(day(k).type==='rest'){extra+=score(k);continue}sum+=score(k);n++}
+ return {total:sum+extra,n,avg:n?Math.min(10,(sum+extra)/n):null}}
+function testScore(m){const t=S.tests[m];if(!t)return null;
+ let p=STEPS.reduce((s,[id,,v])=>s+(t[id]?v:0),0);
+ if(t.done&&STEPS.every(([id])=>t[id])){const late=(D(t.done)-D(lastDay(m)))/864e5;p+=late<=0?2:late<=3?1:0}
+ return p}
+const lastDay=m=>{const [y,mm]=m.split('-').map(Number);return iso(new Date(y,mm,0,12))};
+
+const cheer=v=>v>=8?['😻','Xuất sắc! Hôm nay bạn làm rất đã.']:v>=5?['😺','Ổn áp. Thêm một chút nữa nhé.']:v>0?['🐱','Đã bắt đầu rồi, làm tiếp một việc nữa nào.']:['😽','Bắt đầu 15 phút vẽ thôi cũng được.'];
+
+async function save(id,data){
+ try{localStorage.setItem('sodiem',JSON.stringify(S))}catch(e){}
+ if(!col){return}
+ status('Đang lưu…');
+ const q=(save.q||(save.q={}));
+ q[id]=(q[id]||Promise.resolve()).then(()=>col.doc(id).set(data)).then(()=>status('Đã lưu ✓'),()=>status('Chưa lưu được, thử lại nhé'));
+}
+const status=t=>document.getElementById('status').textContent=t;
+function setDay(fn){const e=day(sel);fn(e);if(sel===iso(new Date())||!e.acts)e.acts=S.config.acts;S.days[sel]=e;save('day-'+sel,e);render()}
+
+function viewDay(){const e=day(sel),v=score(sel),[face,msg]=e.type==='rest'?['😴','Chủ nhật nghỉ ngơi. Không tính vào trung bình.']:e.type==='client'?['🤑','Có khách, có tiền. Nhận 5 điểm khuyến khích!']:cheer(v),today=iso(new Date());
+ let h=`<div class="row"><button data-go="-1" aria-label="Ngày trước">‹</button><h2 class="grow" style="text-align:center">${sel===today?'Hôm nay · ':''}${vn(sel)}</h2><button data-go="1" aria-label="Ngày sau" ${sel>=today?'disabled':''}>›</button></div>
+ <div class="card hero"><div style="font-size:56px">${face}</div><div class="grow" style="flex:1"><div class="big">${fmt(v)}<span class="mute"> / 10 điểm</span></div><div class="bar"><i style="width:${Math.min(100,v*10)}%"></i></div><div class="mute">${msg}</div></div></div>
+ <div class="row">${[['normal','Ngày thường'],['client','Có khách'],['rest','Nghỉ']].map(([k,l])=>`<button class="grow ${e.type===k?'on':''}" data-type="${k}">${l}</button>`).join('')}</div>`;
+ if(e.type==='normal'){const list=acts(sel,e);let tot=list.filter(a=>!a.optional||e.tattooOn).reduce((s,a)=>s+a.w,0);
+  h+='<div class="card">';
+  if(list.some(a=>a.optional))h+=`<label class="check"><input type="checkbox" id="tat" ${e.tattooOn?'checked':''}>Hôm nay có tập xăm (tự chia lại điểm)</label>`;
+  for(const a of list){if(a.optional&&!e.tattooOn)continue;const m=e.mins[a.id]||0,r=Math.min(1,m/a.target),max=10*a.w/tot;
+   h+=`<div class="act"><div class="row"><b class="grow">${esc(a.name)}</b><b>${fmt(max*r)}/${fmt(max)}đ</b></div><div class="bar"><i style="width:${r*100}%"></i></div>
+   <div class="row"><input type="number" inputmode="numeric" min="0" max="1440" id="m-${esc(a.id)}" data-min="${esc(a.id)}" value="${m||''}" placeholder="0" aria-label="Số phút ${esc(a.name)}"><span class="mute grow">/ ${a.target} phút</span><button data-add="${esc(a.id)}">+${a.target<=15?5:15}</button><button data-full="${esc(a.id)}" class="${r>=1?'on':''}">Đủ ✓</button></div></div>`}
+  h+='</div>'}
+ h+=`<div class="card"><h2>⭐ Điểm cộng</h2><div class="mute">Mỗi việc +0,5, tối đa +1 một ngày. Chỉ tính việc phục vụ mục tiêu vẽ truyện.</div>${e.bonus.map((b,i)=>`<div class="row"><span class="grow" style="overflow-wrap:anywhere">${esc(b)}</span><button data-del="${i}" aria-label="Xoá">✕</button></div>`).join('')}
+ ${e.bonus.length<2?'<div class="row"><input id="bonus" maxlength="120" placeholder="VD: học được mẹo đi nét mới"><button data-bonus>Cộng</button></div>':''}</div>`;
+ return h}
+
+function viewWeek(){const mon=addDays(sel,-((D(sel).getDay()+6)%7)),p=period(mon,addDays(mon,6));
+ let h=`<div class="row"><button data-wk="-7" aria-label="Tuần trước">‹</button><h2 class="grow" style="text-align:center">${vn(mon)} – ${vn(addDays(mon,6))}</h2><button data-wk="7" aria-label="Tuần sau" ${addDays(mon,7)>iso(new Date())?'disabled':''}>›</button></div>
+ <div class="card"><div class="big">${p.avg===null?'–':fmt(p.avg)}<span class="mute"> / 10 trung bình</span></div><div class="mute">Tổng ${fmt(p.total)} điểm qua ${p.n} ngày tính điểm. Ngày bỏ trống tính 0.</div>`;
+ for(let i=0;i<7;i++){const k=addDays(mon,i),fut=k>iso(new Date()),v=score(k);
+  h+=`<div class="row"><span style="width:64px">${vn(k)}</span><div class="bar grow"><i style="width:${fut?0:Math.min(100,v*10)}%"></i></div><b style="width:56px;text-align:right">${fut?'':day(k).type==='rest'&&!v?'nghỉ':fmt(v)}</b></div>`}
+ return h+'</div>'}
+
+function viewMonth(){const first=month+'-01',last=lastDay(month),p=period(first,last),ts=testScore(month),share=S.config.testShare/100;
+ const over=last<iso(new Date());const t=S.tests[month]||{};
+ const final=p.avg===null?null:(ts===null&&!over)?p.avg:p.avg*(1-share)+(ts||0)*share;
+ let h=`<div class="row"><button data-mo="-1" aria-label="Tháng trước">‹</button><h2 class="grow" style="text-align:center">Tháng ${+month.slice(5)}/${month.slice(0,4)}</h2><button data-mo="1" aria-label="Tháng sau" ${month>=iso(new Date()).slice(0,7)?'disabled':''}>›</button></div>
+ <div class="card"><div class="big">${final===null?'–':fmt(final)}<span class="mute"> / 10 điểm tháng</span></div><div class="mute">Ngày: ${p.avg===null?'chưa có':fmt(p.avg)} (${100-S.config.testShare}%) · Bài kiểm tra: ${ts===null?(over?'0, chưa nộp':'chưa nộp, điểm đang tạm tính'):fmt(ts)} (${S.config.testShare}%)</div>
+ <div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span class="mute">${x}</span>`).join('')}${'<span></span>'.repeat((D(first).getDay()+6)%7)}`;
+ for(let k=first;k<=last;k=addDays(k,1)){const fut=k>iso(new Date()),has=S.days[k],v=score(k);
+  h+=`<button data-pick="${k}" ${fut?'disabled':''} class="${has?(v>=8?'g3':v>=5?'g2':'g1'):''}">${+k.slice(8)}<b>${has?fmt(v):'·'}</b></button>`}
+ h+=`</div></div><div class="card"><h2>🏆 Bài kiểm tra tháng</h2><div class="mute">Một tác phẩm hoàn chỉnh. Hạn: ${vn(last)}.</div>
+ <input id="tname" maxlength="120" placeholder="Tên tác phẩm" value="${esc(t.name||'')}">
+ ${STEPS.map(([id,l,v])=>`<label class="check"><input type="checkbox" id="s-${id}" data-step="${id}" ${t[id]?'checked':''}><span>${l} (${v}đ)</span></label>`).join('')}
+ <label>Ngày hoàn thành<input type="date" id="tdone" data-done value="${esc(t.done||'')}"></label>
+ <div class="mute">Điểm đúng hạn (chỉ tính khi đủ 4 bước): đúng hạn 2đ, trễ 1–3 ngày 1đ, trễ hơn 0đ.</div></div>`;
+ return h}
+
+function viewSet(){const c=S.config;
+ return `<div class="card"><h2>⚙️ Hoạt động</h2><div class="mute">Trọng số càng lớn, điểm càng nhiều. Một ngày luôn quy về 10 điểm. Thay đổi áp dụng từ hôm nay.</div>
+ ${c.acts.map((a,i)=>`<div class="act"><div class="row"><input id="n${i}" data-f="name" data-i="${i}" value="${esc(a.name)}" maxlength="60" aria-label="Tên"><button data-rm="${i}" aria-label="Xoá hoạt động">✕</button></div>
+ <div class="row"><label class="grow">Phút<input type="number" min="1" id="t${i}" data-f="target" data-i="${i}" value="${a.target}"></label><label class="grow">Trọng số<input type="number" min="0.5" step="0.5" id="w${i}" data-f="w" data-i="${i}" value="${a.w}"></label></div></div>`).join('')}
+ <button data-new>+ Thêm hoạt động</button></div>
+ <div class="card"><h2>💾 Sao lưu</h2><div class="mute">Điểm chỉ nằm trên máy này. Mỗi tuần bấm Sao chép rồi dán vào Ghi chú.</div><button data-copy>Sao chép dữ liệu</button><input id="restore" placeholder="Dán bản sao lưu vào đây"><button data-restore>Khôi phục</button></div>
+ <div class="card"><label>Bài kiểm tra chiếm bao nhiêu % điểm tháng<input type="number" min="0" max="100" id="share" data-share value="${c.testShare}"></label></div>`}
+
+function render(){const f=document.activeElement&&document.activeElement.id;
+ document.getElementById('tabs').innerHTML=[['day','Ngày'],['week','Tuần'],['month','Tháng'],['set','Cài đặt']].map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
+ const v=document.getElementById('view');
+ if(!ready){v.innerHTML='<div class="card">🐱 Đang lấy điểm của bạn…</div>';return}
+ v.innerHTML={day:viewDay,week:viewWeek,month:viewMonth,set:viewSet}[tab]();
+ if(f){const el=document.getElementById(f);if(el)el.focus({preventScroll:true})}}
+
+function saveConfig(){
+ // khóa cách tính của ngày cũ trước khi đổi
+ save('config',S.config);render()}
+function editConfig(fn){const c=structuredClone(S.config);
+ for(const [k,e] of Object.entries(S.days))if(k<iso(new Date())&&!e.acts){e.acts=S.config.acts;save('day-'+k,e)}
+ fn(c);S.config=c;saveConfig();
+ const t=iso(new Date());if(S.days[t]){S.days[t].acts=c.acts;save('day-'+t,S.days[t])}}
+function setTest(k,val){const t={...(S.tests[month]||{}),[k]:val};
+ if(STEPS.every(([id])=>t[id])&&!t.done)t.done=iso(new Date());
+ S.tests[month]=t;save('test-'+month,t);render()}
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;render()}
+ else if(d.go){sel=addDays(sel,+d.go);render()}
+ else if(d.wk){sel=addDays(sel,+d.wk);if(sel>iso(new Date()))sel=iso(new Date());render()}
+ else if(d.mo){const x=D(month+'-15');x.setMonth(x.getMonth()+ +d.mo);month=iso(x).slice(0,7);render()}
+ else if(d.pick){sel=d.pick;tab='day';render()}
+ else if(d.type)setDay(e=>e.type=d.type);
+ else if(d.add||d.full){const id=d.add||d.full,a=acts(sel,day(sel)).find(x=>x.id===id);setDay(e=>e.mins[id]=d.full?Math.max(a.target,e.mins[id]||0):Math.min(1440,(e.mins[id]||0)+(a.target<=15?5:15)))}
+ else if('bonus' in d){const t=document.getElementById('bonus').value.trim();if(t)setDay(e=>e.bonus.push(t))}
+ else if(d.del)setDay(e=>e.bonus.splice(+d.del,1));
+ else if(d.rm){if(S.config.acts.length>1){if(b.textContent!=='Xoá?'){b.textContent='Xoá?';return}editConfig(c=>c.acts.splice(+d.rm,1))}}
+ else if('copy' in d){const x=JSON.stringify(S);navigator.clipboard.writeText(x).then(()=>status('Đã sao chép ✓'),()=>{document.getElementById('restore').value=x;status('Hãy chọn và chép ô bên dưới')})}
+ else if('restore' in d){try{const x=JSON.parse(document.getElementById('restore').value);if(!x.config||!x.days||!x.tests)throw 0;S=x;save('config',S.config);render();status('Đã khôi phục ✓')}catch(e){status('Bản sao lưu không đúng')}}
+ else if('new' in d)editConfig(c=>c.acts.push({id:'a'+Date.now(),name:'Hoạt động mới',target:30,w:1}))});
+document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
+ // chờ cú chạm tiếp theo xong rồi mới vẽ lại
+ setTimeout(()=>{
+ if(d.min)setDay(e=>e.mins[d.min]=Math.max(0,Math.min(1440,+t.value||0)));
+ else if(t.id==='tat')setDay(e=>e.tattooOn=t.checked);
+ else if(d.step)setTest(d.step,t.checked);
+ else if('done' in d)setTest('done',t.value);
+ else if(t.id==='tname')setTest('name',t.value);
+ else if(d.f){const val=d.f==='name'?t.value.trim():+t.value;if(val&&(d.f==='name'||val>0))editConfig(c=>c.acts[+d.i][d.f]=val);else render()}
+ else if('share' in d)editConfig(c=>c.testShare=Math.max(0,Math.min(100,+t.value||0)));
+ },120)});
+document.addEventListener('visibilitychange',()=>{const t=iso(new Date());if(!document.hidden&&t!==seenToday){if(sel===seenToday){sel=t;month=t.slice(0,7)}seenToday=t;render()}});
+
+function local(){col=null;try{const x=JSON.parse(localStorage.getItem('sodiem'));if(x)S=x}catch(e){}ready=true;status('Chỉ lưu trên máy này');render()}
+(async()=>{render();
+ try{const [db,user]=window.claude?await Promise.all([claude.use('db'),claude.use('user')]):[null,null];
+  const id=user&&await user.id();if(!db||!id)return local();
+  col=db.collection('data/users/'+id);
+  const timer=setTimeout(()=>{if(!ready)document.getElementById('view').innerHTML='<div class="card">Chưa tải được sổ. Kiểm tra mạng rồi mở lại trang nhé.</div>'},10000);
+  col.onSnapshot(snap=>{
+   if(!snap.docs.length&&snap.metadata&&snap.metadata.fromCache)return;
+   const n={config:structuredClone(DEF),days:{},tests:{}};
+   for(const doc of snap.docs){const x=structuredClone(doc.data());
+    if(doc.id==='config')n.config=x;else if(doc.id.startsWith('day-'))n.days[doc.id.slice(4)]=x;else if(doc.id.startsWith('test-'))n.tests[doc.id.slice(5)]=x}
+   const first=!ready;S=n;ready=true;clearTimeout(timer);if(first)status('');
+   if(first||!/INPUT/.test(document.activeElement.tagName))render()
+  },()=>status('Mất kết nối, mở lại trang nhé'));
+ }catch(e){local()}
+})();
+</script>
+</body></html>
