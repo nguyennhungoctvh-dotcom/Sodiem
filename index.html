@@ -1,11 +1,11 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="Sổ điểm"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}</style><title>Sổ điểm của YUU</title>
 <meta name="claude:search" content="Sổ chấm điểm mỗi ngày theo hoạt động có trọng số, tổng kết tuần, tháng và bài kiểm tra tháng. Daily habit score tracker with weekly and monthly summary, cute pastel style, Vietnamese.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#fff3b0">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#fdf1f7">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
 /* layout: mobile column, tabs: hôm nay / tuần / tháng / cài đặt */
-:root{--bg:#fff3b0;--card:#fff;--ink:#4a1d63;--mute:#7a5590;--line:#ffd6ea;--pink:#ff4f9a;--sun:#ffd000;--mint:#14d9a5;--soft:#ffe0ef;--onpink:#2d0318;color-scheme:light}
+:root{--bg:#fdf1f7;--card:#fff;--ink:#4f4468;--mute:#766b8e;--line:#eaddf2;--pink:#f6b8d0;--sun:#ffe9a8;--mint:#b5e8d5;--soft:#fbe4ee;--onpink:#4a2038;color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:500 15px/1.45 Nunito,system-ui,sans-serif}
 .wrap{max-width:460px;margin:auto;padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
@@ -29,14 +29,15 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink);flex:none}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal button{padding:2px 0;min-height:46px;font-size:12px;border-radius:12px;line-height:1.25}
 .cal button b{display:block;font-size:13px}
-.g3{background:var(--mint)!important;color:#08301f}.g2{background:var(--sun)!important;color:#3d2d00}.g1{background:var(--soft)!important}
+.hero.g3{background:#d3f2e5!important;border-color:#a8e3cf}.hero.g1{background:#ffd4d4!important;border-color:#f4a6a6}.hero.g1 .mute,.hero.g3 .mute{color:var(--ink)}
+.g3{background:var(--mint)!important;color:#08301f}.g2{background:var(--sun)!important;color:#3d2d00}.g1{background:#f8b4b4!important;color:#5a2030}
 .check{display:flex;gap:10px;align-items:center}
-html{background:#fff3b0}
-body{background:linear-gradient(180deg,#fff3b0,#ffd3e8 45%,#c6f3ff) fixed;min-height:100vh}
-.card{border:3px solid #fff;box-shadow:0 6px 0 #ff9cc8}
-.hero{background:linear-gradient(135deg,#fff,#fff0a8)}
-.bar i{background:linear-gradient(90deg,#14d9a5,#35c8ff)}
-h1{color:#d6196f}
+html{background:#fdf1f7}
+body{background:linear-gradient(180deg,#fdf1f7,#efe6fb 50%,#e3f2fc) fixed;min-height:100vh}
+.card{border:3px solid #fff;box-shadow:0 4px 0 #e6d3f0}
+.hero{background:linear-gradient(135deg,#fff,#fdf3d6)}
+.bar i{background:linear-gradient(90deg,#a8e3cf,#b4d8f5)}
+h1{color:#a9557f}
 input{background:#fff8fc}
 </style>
 </head><body><div class="wrap">
@@ -81,7 +82,14 @@ function testScore(m){const t=S.tests[m];if(!t)return null;
  return p}
 const lastDay=m=>{const [y,mm]=m.split('-').map(Number);return iso(new Date(y,mm,0,12))};
 
-const cheer=v=>v>=8?['😻','Xuất sắc! Hôm nay bạn làm rất đã.']:v>=5?['😺','Ổn áp. Thêm một chút nữa nhé.']:v>0?['🐱','Đã bắt đầu rồi, làm tiếp một việc nữa nào.']:['😽','Bắt đầu 15 phút vẽ thôi cũng được.'];
+const mood=v=>v>8?'g3':v<5?'g1':'g2',face=v=>v>8?'🥳':v<5?'😡':'🙂';
+const RANKS=[[8.5,'S','🏆','Đỉnh quá, tự hào về bạn!','Một cuốn manga hoặc artbook mới'],[7,'A','🌟','Tháng làm tốt. Giữ nhịp này.','Một món ngon bạn thích'],[5,'B','🙂','Đạt yêu cầu, nhưng còn làm hơn được.','Một buổi đi chơi nhỏ'],[3,'C','😿','Chưa đạt. Bỏ lỡ nhiều quá.','Chưa có thưởng. Tập bù 3 buổi vẽ'],[0,'D','😡','Tháng này buông rồi. Cần xem lại mục tiêu cho vừa sức.','Chưa có thưởng. Bắt đầu lại từ 30 phút vẽ mỗi ngày']];
+const gift=r=>(S.config.rewards||{})[r[1]]??r[4];
+function weakest(first,last){const t=iso(new Date()),m={};
+ for(let k=first;k<=last&&k<t;k=addDays(k,1)){if(k<start())continue;const e=day(k);if(e.type!=='normal')continue;
+  for(const a of acts(k,e)){if(a.optional)continue;const x=m[a.id]||(m[a.id]={name:a.name,s:0,n:0});x.s+=Math.min(1,(e.mins[a.id]||0)/a.target);x.n++}}
+ return Object.values(m).sort((a,b)=>a.s/a.n-b.s/b.n)[0]}
+const cheer=v=>v>8?['🥳','Tự hào quá! Hôm nay bạn làm rất đã.']:v>=8?['😻','Xuất sắc! Hôm nay bạn làm rất đã.']:v>=5?['😺','Ổn áp. Thêm một chút nữa nhé.']:v>0?['🐱','Đã bắt đầu rồi, làm tiếp một việc nữa nào.']:['😽','Bắt đầu 15 phút vẽ thôi cũng được.'];
 
 async function save(id,data){
  try{localStorage.setItem('sodiem',JSON.stringify(S))}catch(e){}
@@ -93,9 +101,10 @@ async function save(id,data){
 const status=t=>document.getElementById('status').textContent=t;
 function setDay(fn){const e=day(sel);fn(e);if(sel===iso(new Date())||!e.acts)e.acts=S.config.acts;S.days[sel]=e;save('day-'+sel,e);render()}
 
-function viewDay(){const e=day(sel),v=score(sel),[face,msg]=e.type==='rest'?['😴','Chủ nhật nghỉ ngơi. Không tính vào trung bình.']:e.type==='client'?['🤑','Có khách, có tiền. Nhận 5 điểm khuyến khích!']:cheer(v),today=iso(new Date());
+function viewDay(){const e=day(sel),v=score(sel),[face,msg]=e.type==='rest'?['😴','Chủ nhật nghỉ ngơi. Không tính vào trung bình.']:e.type==='client'?['🤑','Có khách, có tiền. Nhận 5 điểm khuyến khích!']:(sel<iso(new Date())&&v<5)?['😡','Dưới 5 điểm. Ngày này bạn bỏ lỡ nhiều quá.']:cheer(v),today=iso(new Date());
+ const tone=e.type!=='normal'?'':v>8?'g3':(sel<today&&v<5)?'g1':'';
  let h=`<div class="row"><button data-go="-1" aria-label="Ngày trước">‹</button><h2 class="grow" style="text-align:center">${sel===today?'Hôm nay · ':''}${vn(sel)}</h2><button data-go="1" aria-label="Ngày sau" ${sel>=today?'disabled':''}>›</button></div>
- <div class="card hero"><div style="font-size:56px">${face}</div><div class="grow" style="flex:1"><div class="big">${fmt(v)}<span class="mute"> / 10 điểm</span></div><div class="bar"><i style="width:${Math.min(100,v*10)}%"></i></div><div class="mute">${msg}</div></div></div>
+ <div class="card hero ${tone}"><div style="font-size:56px">${face}</div><div class="grow" style="flex:1"><div class="big">${fmt(v)}<span class="mute"> / 10 điểm</span></div><div class="bar"><i style="width:${Math.min(100,v*10)}%"></i></div><div class="mute">${msg}</div></div></div>
  <div class="row">${[['normal','Ngày thường'],['client','Có khách'],['rest','Nghỉ']].map(([k,l])=>`<button class="grow ${e.type===k?'on':''}" data-type="${k}">${l}</button>`).join('')}</div>`;
  if(e.type==='normal'){const list=acts(sel,e);let tot=list.filter(a=>!a.optional||e.tattooOn).reduce((s,a)=>s+a.w,0);
   h+='<div class="card">';
@@ -112,7 +121,7 @@ function viewWeek(){const mon=addDays(sel,-((D(sel).getDay()+6)%7)),p=period(mon
  let h=`<div class="row"><button data-wk="-7" aria-label="Tuần trước">‹</button><h2 class="grow" style="text-align:center">${vn(mon)} – ${vn(addDays(mon,6))}</h2><button data-wk="7" aria-label="Tuần sau" ${addDays(mon,7)>iso(new Date())?'disabled':''}>›</button></div>
  <div class="card"><div class="big">${p.avg===null?'–':fmt(p.avg)}<span class="mute"> / 10 trung bình</span></div><div class="mute">Tổng ${fmt(p.total)} điểm qua ${p.n} ngày tính điểm. Ngày bỏ trống tính 0.</div>`;
  for(let i=0;i<7;i++){const k=addDays(mon,i),fut=k>iso(new Date()),v=score(k);
-  h+=`<div class="row"><span style="width:64px">${vn(k)}</span><div class="bar grow"><i style="width:${fut?0:Math.min(100,v*10)}%"></i></div><b style="width:56px;text-align:right">${fut?'':day(k).type==='rest'&&!v?'nghỉ':fmt(v)}</b></div>`}
+  h+=`<div class="row"><span style="width:64px">${vn(k)}</span><div class="bar grow"><i style="width:${fut?0:Math.min(100,v*10)}%"></i></div><b style="width:66px;text-align:right">${fut?'':day(k).type==='rest'?(v?fmt(v):'nghỉ'):(k<iso(new Date())&&k>=start())||S.days[k]?(k===iso(new Date())&&v<5?'':face(v))+' '+fmt(v):''}</b></div>`}
  return h+'</div>'}
 
 function viewMonth(){const first=month+'-01',last=lastDay(month),p=period(first,last),ts=testScore(month),share=S.config.testShare/100;
@@ -121,13 +130,16 @@ function viewMonth(){const first=month+'-01',last=lastDay(month),p=period(first,
  let h=`<div class="row"><button data-mo="-1" aria-label="Tháng trước">‹</button><h2 class="grow" style="text-align:center">Tháng ${+month.slice(5)}/${month.slice(0,4)}</h2><button data-mo="1" aria-label="Tháng sau" ${month>=iso(new Date()).slice(0,7)?'disabled':''}>›</button></div>
  <div class="card"><div class="big">${final===null?'–':fmt(final)}<span class="mute"> / 10 điểm tháng</span></div><div class="mute">Ngày: ${p.avg===null?'chưa có':fmt(p.avg)} (${100-S.config.testShare}%) · Bài kiểm tra: ${ts===null?(over?'0, chưa nộp':'chưa nộp, điểm đang tạm tính'):fmt(ts)} (${S.config.testShare}%)</div>
  <div class="cal">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<span class="mute">${x}</span>`).join('')}${'<span></span>'.repeat((D(first).getDay()+6)%7)}`;
- for(let k=first;k<=last;k=addDays(k,1)){const fut=k>iso(new Date()),has=S.days[k],v=score(k);
-  h+=`<button data-pick="${k}" ${fut?'disabled':''} class="${has?(v>=8?'g3':v>=5?'g2':'g1'):''}">${+k.slice(8)}<b>${has?fmt(v):'·'}</b></button>`}
+ for(let k=first;k<=last;k=addDays(k,1)){const td=iso(new Date()),fut=k>td,v=score(k),rest=day(k).type==='rest';
+  const shown=!fut&&(S.days[k]||(k>=start()&&k<td&&!rest)),pending=k===td&&v<5;
+  h+=`<button data-pick="${k}" ${fut?'disabled':''} class="${shown&&!rest&&!pending?mood(v):''}">${+k.slice(8)}<b>${!shown?(rest&&!fut?'😴':'·'):rest?'😴':pending?'✏️':face(v)}</b>${shown?fmt(v):''}</button>`}
  h+=`</div></div><div class="card"><h2>🏆 Bài kiểm tra tháng</h2><div class="mute">Một tác phẩm hoàn chỉnh. Hạn: ${vn(last)}.</div>
  <input id="tname" maxlength="120" placeholder="Tên tác phẩm" value="${esc(t.name||'')}">
  ${STEPS.map(([id,l,v])=>`<label class="check"><input type="checkbox" id="s-${id}" data-step="${id}" ${t[id]?'checked':''}><span>${l} (${v}đ)</span></label>`).join('')}
  <label>Ngày hoàn thành<input type="date" id="tdone" data-done value="${esc(t.done||'')}"></label>
  <div class="mute">Điểm đúng hạn (chỉ tính khi đủ 4 bước): đúng hạn 2đ, trễ 1–3 ngày 1đ, trễ hơn 0đ.</div></div>`;
+ if(final!==null){const r=RANKS.find(x=>final>=x[0]-1e-9),done=over||ts!==null&&iso(new Date())>=last,w=weakest(first,last);
+  h=h.replace('<div class="cal">',`<div class="card hero ${r[1]==='S'||r[1]==='A'?'g3':r[1]==='B'?'':'g1'}"><div style="font-size:48px">${r[2]}</div><div style="flex:1;min-width:0"><h2>${done?'Xếp loại':'Tạm xếp loại'} ${r[1]}</h2><div>${r[3]}</div><div class="mute">${done?'Phần thưởng / việc cần làm':'Nếu giữ mức này'}: ${esc(gift(r))}</div>${w?`<div class="mute">Yếu nhất: ${esc(w.name)} (đạt ${Math.round(100*w.s/w.n)}%)</div>`:''}</div></div><div class="cal">`)}
  return h}
 
 function viewSet(){const c=S.config;
@@ -135,6 +147,7 @@ function viewSet(){const c=S.config;
  ${c.acts.map((a,i)=>`<div class="act"><div class="row"><input id="n${i}" data-f="name" data-i="${i}" value="${esc(a.name)}" maxlength="60" aria-label="Tên"><button data-rm="${i}" aria-label="Xoá hoạt động">✕</button></div>
  <div class="row"><label class="grow">Phút<input type="number" min="1" id="t${i}" data-f="target" data-i="${i}" value="${a.target}"></label><label class="grow">Trọng số<input type="number" min="0.5" step="0.5" id="w${i}" data-f="w" data-i="${i}" value="${a.w}"></label></div></div>`).join('')}
  <button data-new>+ Thêm hoạt động</button></div>
+ <div class="card"><h2>🎁 Thưởng và phạt theo loại</h2>${RANKS.map(r=>`<label>${r[2]} Loại ${r[1]} (${r[0]?'từ '+fmt(r[0]):'dưới 3'} điểm)<input id="r-${r[1]}" data-reward="${r[1]}" maxlength="120" value="${esc(gift(r))}"></label>`).join('')}</div>
  <div class="card"><h2>💾 Sao lưu</h2><div class="mute">Điểm chỉ nằm trên máy này. Mỗi tuần bấm Sao chép rồi dán vào Ghi chú.</div><button data-copy>Sao chép dữ liệu</button><input id="restore" placeholder="Dán bản sao lưu vào đây"><button data-restore>Khôi phục</button></div>
  <div class="card"><label>Bài kiểm tra chiếm bao nhiêu % điểm tháng<input type="number" min="0" max="100" id="share" data-share value="${c.testShare}"></label></div>`}
 
@@ -179,6 +192,7 @@ document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
  else if('done' in d)setTest('done',t.value);
  else if(t.id==='tname')setTest('name',t.value);
  else if(d.f){const val=d.f==='name'?t.value.trim():+t.value;if(val&&(d.f==='name'||val>0))editConfig(c=>c.acts[+d.i][d.f]=val);else render()}
+ else if(d.reward){S.config.rewards={...S.config.rewards,[d.reward]:t.value.trim()};save('config',S.config);render()}
  else if('share' in d)editConfig(c=>c.testShare=Math.max(0,Math.min(100,+t.value||0)));
  },120)});
 document.addEventListener('visibilitychange',()=>{const t=iso(new Date());if(!document.hidden&&t!==seenToday){if(sel===seenToday){sel=t;month=t.slice(0,7)}seenToday=t;render()}});
