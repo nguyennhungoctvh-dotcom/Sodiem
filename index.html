@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="Sổ điểm"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}</style><title>Sổ điểm của YUU</title>
+<!doctype html><html lang="vi"><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=VT323&display=swap"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="Sổ điểm"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}</style><title>Sổ điểm của YUU</title>
 <meta name="claude:search" content="Sổ chấm điểm mỗi ngày theo hoạt động có trọng số, tổng kết tuần, tháng và bài kiểm tra tháng. Daily habit score tracker with weekly and monthly summary, cute pastel style, Vietnamese.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f3ec">
@@ -59,26 +59,55 @@ h1{color:#4b2e4f}
 .g3{background:#c5d5c6!important;color:#223426}
 .g2{background:#ead8ae!important;color:#46361a}
 .g1{background:#d9a5a8!important;color:#4a1620}
-/* dâu sữa */
-:root{--bg:#fff6f0;--card:#fffdfb;--ink:#6b4150;--mute:#96707c;--line:#ffdfe3;--pink:#ffadc0;--sun:#ffe3a3;--mint:#bfe8d0;--soft:#ffe9ec;--onpink:#5c2135}
-html{background:#fff6f0}
-body{background:radial-gradient(#ffd3dc 3.5px,transparent 4px) 0 0/34px 34px,radial-gradient(#ffe3b8 3.5px,transparent 4px) 17px 17px/34px 34px,#fff6f0}
-h1{color:#c4486c;background:#fffdfb;border-radius:999px;padding:4px 12px;border:2px dashed #ffadc0;font-size:18px;white-space:nowrap}
+/* tông màu */
+:root,:root[data-c=lav]{--bg:#f7f3ff;--ink:#4c3d70;--mute:#74669a;--line:#e3d8fb;--pink:#c9b4f5;--edge:#a98ce8;--soft:#eee7fd;--onpink:#2c1a56;--d1:#ddd0fa;--d2:#cde6fb;--title:#6a47b8;--hero:#eaf4ff;--card:#fffefd;--sun:#ffe3a3;--mint:#bfe8d0}
+:root[data-c=peach]{--bg:#fff5ec;--ink:#6b432c;--mute:#90694f;--line:#ffdfc6;--pink:#ffbc8f;--edge:#f59a60;--soft:#ffeadb;--onpink:#55260a;--d1:#ffd2b0;--d2:#ffeaa0;--title:#b0561f;--hero:#fff2c9;--card:#fffefd;--sun:#ffe3a3;--mint:#bfe8d0}
+
+html{background:var(--bg)}
+body{background:radial-gradient(var(--d1) 3.5px,transparent 4px) 0 0/34px 34px,radial-gradient(var(--d2) 3.5px,transparent 4px) 17px 17px/34px 34px,var(--bg)}
+h1{color:var(--title);background:var(--card);border-radius:999px;padding:4px 12px;border:2px dashed var(--pink);font-size:18px;white-space:nowrap}
 #status{font-size:11px;text-align:right}
 h1::before{content:"🎀 "}
-#status{background:#fffdfb;border-radius:999px;padding:2px 8px}
-.card{border:2px dashed #ffbdcb;box-shadow:0 0 0 5px #fffdfb,0 7px 0 5px #ffd9e0;margin:5px;border-radius:24px}
-h2{color:#a8455f}
-button{border-radius:999px;border-color:#ffd0d9;box-shadow:0 3px 0 #ffd0d9}
+#status{background:var(--card);border-radius:999px;padding:2px 8px}
+.card{border:2px dashed var(--edge);box-shadow:0 0 0 5px var(--card),0 7px 0 5px var(--line);margin:5px;border-radius:24px}
+h2{color:var(--title)}
+button{border-radius:999px;border-color:var(--line);box-shadow:0 3px 0 var(--line)}
 button:active{transform:translateY(3px);box-shadow:none}
-button.on{background:#ffadc0;border-color:#f58aa3;box-shadow:0 3px 0 #f58aa3}
+button.on{background:var(--pink);border-color:var(--edge);box-shadow:0 3px 0 var(--edge)}
 [data-poke]{box-shadow:none}
 .cal button{border-radius:14px;box-shadow:none}
-input{background:#fff8f6;border-radius:999px}
-.hero{background:#fff3d9}
-.bar{background:#ffe9ec}
-.bar i{background:repeating-linear-gradient(45deg,#ffadc0 0 8px,#ffc6d3 8px 16px)}
-.act{border-top:2px dotted #ffbdcb}
+input{background:var(--card);border-radius:999px}
+.hero{background:var(--hero)}
+.bar{background:var(--soft)}
+.bar i{background:repeating-linear-gradient(45deg,var(--pink) 0 8px,var(--line) 8px 16px)}
+.act{border-top:2px dotted var(--edge)}
+:root[data-c=galaxy]{--bg:#171533;--ink:#f2efff;--mute:#b9b4e0;--line:#3d3870;--pink:#b9a2ff;--edge:#8f74e8;--soft:#2e2a5c;--onpink:#1d0f45;--d1:#ffffff;--d2:#8fd8ff;--title:#ffd98a;--hero:#2b2658;--card:#232047;--sun:#ffe3a3;--mint:#bfe8d0;color-scheme:dark}
+:root[data-c=note]{--bg:#fffdf4;--ink:#24365e;--mute:#5b6b8c;--line:#c9d8ee;--pink:#ffd66b;--edge:#4f6fae;--soft:#eef3fb;--onpink:#3a2a00;--d1:#c9d8ee;--d2:#f2a0a0;--title:#24365e;--hero:#fff6c9;--card:#ffffff;--sun:#ffe3a3;--mint:#bfe8d0}
+:root[data-c=sakura]{--bg:#fff0f5;--ink:#5c3346;--mute:#8c6072;--line:#ffd3e1;--pink:#ff9fbe;--edge:#e8759b;--soft:#ffe6ee;--onpink:#4d1028;--d1:#ffc4d8;--d2:#ffdbe7;--title:#b83b69;--hero:#ffe9f1;--card:#fffdfe;--sun:#ffe3a3;--mint:#bfe8d0}
+.hero.g1,.hero.g3{color:#3c2030}.hero.g1 .mute,.hero.g3 .mute,.hero.g1 h2,.hero.g3 h2{color:#3c2030}
+:root[data-c=galaxy] body{background:radial-gradient(#fff 1px,transparent 2px) 0 0/47px 53px,radial-gradient(#8fd8ff 1.5px,transparent 2.5px) 23px 31px/71px 67px,linear-gradient(#171533,#35225c) fixed}
+:root[data-c=galaxy] .card{border-style:solid;box-shadow:0 0 16px #8f74e877}
+:root[data-c=galaxy] h1::before{content:"🌙 "}
+:root[data-c=note] body{background:linear-gradient(90deg,transparent 11px,#f2a0a0 11px 13px,transparent 13px),repeating-linear-gradient(#fffdf4 0 27px,#c9d8ee 27px 28px);font-family:"Patrick Hand",cursive;font-size:17px}
+:root[data-c=note] h1,:root[data-c=note] h2,:root[data-c=note] .big{font-family:"Patrick Hand",cursive}
+:root[data-c=note] .card{border:2px solid #4f6fae;border-radius:8px 22px 10px 18px;box-shadow:3px 4px 0 #4f6fae33}
+:root[data-c=note] h1::before{content:"📒 "}
+:root[data-c=sakura] body{background:radial-gradient(ellipse 7px 4px,#ffb3cd 95%,transparent) 0 0/61px 73px,radial-gradient(ellipse 4px 7px,#ffd0df 95%,transparent) 30px 36px/61px 73px,#fff0f5}
+:root[data-c=sakura] h1::before{content:"🌸 "}
+:root[data-c=matcha]{--bg:#f3efe0;--ink:#35422a;--mute:#66735a;--line:#dbe2c4;--pink:#b9d18a;--edge:#7f9c4f;--soft:#e9eed9;--onpink:#22300f;--d1:#f3efe0;--d2:#f3efe0;--title:#4f6b2a;--hero:#eef4da;--card:#fffdf6;--sun:#ffe3a3;--mint:#bfe8d0}
+:root[data-c=matcha] body{background:repeating-linear-gradient(90deg,#b9d18a33 0 18px,transparent 18px 36px),repeating-linear-gradient(#b9d18a33 0 18px,transparent 18px 36px),#f3efe0}
+:root[data-c=matcha] .card{border:2px solid #b9d18a;box-shadow:0 5px 0 #dbe2c4}
+:root[data-c=matcha] h1::before{content:"🍵 "}
+.fun{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.drop{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:20;animation:drop 2.2s ease-in forwards}
+@keyframes drop{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.drop{display:none}}
+:root[data-c=pastel]{--bg:#fdf6fb;--ink:#4d4766;--mute:#756e90;--line:#e6dcf5;--pink:#f7c6da;--edge:#e59bbb;--soft:#eaf4ff;--onpink:#4d1f36;--d1:#fdf6fb;--d2:#fdf6fb;--title:#8b6bb0;--hero:#fff6d9;--card:#fffefe;--sun:#ffe9a8;--mint:#bfe8d0}
+:root[data-c=pastel] body{background:linear-gradient(160deg,#ffe1ec,#fff3d1 30%,#dcf5e6 55%,#dcecff 78%,#ecdfff) fixed}
+:root[data-c=pastel] .card{border:3px solid #fff;box-shadow:0 6px 16px #8b6bb022}
+:root[data-c=pastel] .act:nth-of-type(odd) .bar i{background:#a8dcc6}
+:root[data-c=pastel] .bar i{background:#f4b6cf}
+:root[data-c=pastel] h1::before{content:"🍬 "}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@500;700;800&display=swap"></head><body><div class="wrap">
   <div class="row"><h1 class="grow">Sổ điểm của YUU</h1><span class="mute" id="status">Đang mở sổ…</span></div>
@@ -139,7 +168,7 @@ async function save(id,data){
  q[id]=(q[id]||Promise.resolve()).then(()=>col.doc(id).set(data)).then(()=>status('Đã lưu ✓'),()=>status('Chưa lưu được, thử lại nhé'));
 }
 const status=t=>document.getElementById('status').textContent=t;
-function setDay(fn){const e=day(sel);fn(e);if(sel===iso(new Date())||!e.acts)e.acts=S.config.acts;S.days[sel]=e;save('day-'+sel,e);render()}
+function setDay(fn){const was=score(sel),e=day(sel);fn(e);if(sel===iso(new Date())||!e.acts)e.acts=S.config.acts;S.days[sel]=e;save('day-'+sel,e);render();if(was<=8&&score(sel)>8)party()}
 
 const TALK={
  g3:['Ủa ai đây? Họa sĩ truyện tranh tương lai hả?','Đỉnh quá, cây bút cũng phải nể!','Hôm nay chăm tới mức con mèo hoảng.','Giữ kiểu này thì công ty truyện phải xếp hàng nha.','Quá dữ! Cho phép tự hào 5 phút.'],
@@ -157,6 +186,30 @@ function judge(text){const x=' '+text.normalize('NFC').toLowerCase().replace(/[^
 function reasonBox(e){const r=e.reason?judge(e.reason):null;
  return `<div class="card ${r&&r[0]==='bad'?'hero g1':''}" style="flex-direction:column;align-items:stretch"><h2>📝 Giải trình: sao điểm thấp vậy?</h2><input id="why" maxlength="200" value="${esc(e.reason||'')}" placeholder="Khai thật đi..."><button data-why>Nộp giải trình</button>${r?`<div role="status"><b>${{ok:'🤝',bad:'😤',meh:'🤨',soft:'🫂'}[r[0]]} ${r[1]}</b></div>`:''}</div>`}
 
+const ROAST=['Cây bút của bạn đã đăng tin tìm chủ.','Vẽ đi, đừng nhìn tui nữa.','Tương lai Line Artist đang gõ cửa, bạn giả bộ ngủ hả?','Lướt thêm 5 phút là thêm 5 phút chưa đi nét.','Giấy trắng quá, chói mắt tui.','Deadline không biết thương ai đâu nha.'];
+const PRAISE=['Bạn mở sổ ra là giỏi hơn hôm không mở rồi đó.','Nét hôm nay xấu cũng được, miễn là có nét.','Từ số 0 mà dám bắt đầu, ngầu đó!','Tui thấy bạn đang cố nha. Ghi nhận!','Họa sĩ nào cũng từng vẽ tay như cái xúc xích.','Thêm một trang nữa, mai cảm ơn hôm nay.'];
+const QUE=[['Đại cát','Hôm nay đi nét mượt. Thử vẽ 20 đường thẳng khởi động.'],['Cát','Có duyên với bàn tay. Phác 5 kiểu bàn tay coi.'],['Trung bình','Quẻ bảo: bớt lướt, thêm vẽ.'],['Tiểu cát','Vẽ lại một khung manga bạn thích để học bố cục.'],['Hung nhẹ','Cục tẩy sẽ làm việc nhiều. Không sao, cứ vẽ.'],['Siêu cát','Thử vẽ một biểu cảm thật lố cho nhân vật của bạn.'],['Kỳ lạ','Vẽ con mèo đang mắng bạn. Nộp cho tui.']];
+let say=null,drew=null;
+function streak(){const t=iso(new Date());let n=0;for(let k=t;k>=start();k=addDays(k,-1)){const e=day(k),v=score(k);if(e.type==='rest')continue;if(v>=5)n++;else if(k!==t)break}return n}
+function party(){sound('good');for(let i=0;i<24;i++){const d=document.createElement('span');d.className='drop';d.textContent=['🎉','⭐','✏️','💖','🐱'][i%5];d.style.left=Math.random()*94+'vw';d.style.animationDelay=Math.random()*.8+'s';document.body.append(d);setTimeout(()=>d.remove(),3500)}}
+function funBox(){const n=streak(),q=drew&&QUE[drew];
+ return `<div class="card"><h2>🎪 Góc giỡn</h2>${musicBtn()}<div><b>🔥 Chuỗi ${n} ngày từ 5 điểm</b><div class="mute">${n>=30?'Huyền thoại sống.':n>=7?'Cả tuần liền, quá dữ!':n>=3?'Đang có đà, đừng gãy.':'Chuỗi còn non, nuôi nó đi.'}</div></div>
+ <div class="fun"><button data-fun="roast">😤 Mắng tui đi</button><button data-fun="praise">🥺 Khen tui đi</button></div><button data-fun="que">🔮 Rút quẻ vẽ hôm nay</button>
+ ${say?`<div role="status"><b>${say}</b></div>`:''}${q?`<div role="status"><b>Quẻ ${q[0]}</b><div>${q[1]}</div></div>`:''}</div>`}
+
+let ac=null;
+function sound(kind){if(S.config.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
+ const [notes,type,len]={tap:[[1568,2093,2637,3136],'sine',.045],good:[[523,659,784,1047],'triangle',.13],bad:[[330,311,294,220],'sawtooth',.18],meh:[[440,440],'square',.09],magic:[[880,1175,1568,1319],'sine',.11]}[kind];
+ notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*len;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(type==='sine'||type==='triangle'?.18:.07,t);g.gain.exponentialRampToValueAtTime(.001,t+len*1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len*1.5)})}catch(e){}}
+
+const TUNE=[523,659,784,659,880,784,659,0,587,698,880,698,784,0,659,0,523,659,784,1047,988,784,880,0,698,880,784,659,587,659,523,0],BASS=[131,175,147,196,131,220,175,196];
+let music=null,beat=0;
+function tone(f,d,v,type){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function toggleMusic(){if(music){clearInterval(music);music=null;return}
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();beat=0;
+ music=setInterval(()=>{if(document.hidden||ac.state!=='running')return;const f=TUNE[beat%32];if(f)tone(f,.22,.07,'triangle');if(beat%4===0)tone(BASS[beat/4%8],.5,.09,'sine');if(beat%4===2)tone(BASS[(beat-2)/4%8]*2,.15,.04,'sine');beat++},210)}catch(e){music=null}}
+const musicBtn=()=>`<button data-music class="${music?'on':''}">${music?'⏸️ Tắt nhạc':'🎵 Bật nhạc vui'}</button>`;
+
 function viewDay(){const e=day(sel),v=score(sel),[face,msg]=e.type==='rest'?['😴','Chủ nhật nghỉ ngơi. Không tính vào trung bình.']:e.type==='client'?['🤑','Có khách, có tiền. Nhận 5 điểm khuyến khích!']:(sel<iso(new Date())&&v<5)?['😡','Dưới 5 điểm. Ngày này bạn bỏ lỡ nhiều quá.']:cheer(v),today=iso(new Date());
  const tone=e.type!=='normal'?'':v>8?'g3':(sel<today&&v<5)?'g1':'';
  let h=`<div class="row"><button data-go="-1" aria-label="Ngày trước">‹</button><h2 class="grow" style="text-align:center">${sel===today?'Hôm nay · ':''}${vn(sel)}</h2><button data-go="1" aria-label="Ngày sau" ${sel>=today?'disabled':''}>›</button></div>
@@ -172,6 +225,7 @@ function viewDay(){const e=day(sel),v=score(sel),[face,msg]=e.type==='rest'?['�
    h+=`<div class="act"><div class="row"><b class="grow">${esc(a.name)}</b><b>${fmt(max*r)}/${fmt(max)}đ</b></div><div class="bar"><i style="width:${r*100}%"></i></div>
    <div class="row"><input type="number" inputmode="numeric" min="0" max="1440" id="m-${esc(a.id)}" data-min="${esc(a.id)}" value="${m||''}" placeholder="0" aria-label="Số phút ${esc(a.name)}"><span class="mute grow">/ ${a.target} phút</span><button data-add="${esc(a.id)}">+${a.target<=15?5:15}</button><button data-full="${esc(a.id)}" class="${r>=1?'on':''}">Đủ ✓</button></div></div>`}
   h+='</div>'}
+ if(sel===today)h+=funBox();
  h+=`<div class="card"><h2>⭐ Điểm cộng</h2><div class="mute">Mỗi việc +0,5, tối đa +1 một ngày. Chỉ tính việc phục vụ mục tiêu vẽ truyện.</div>${e.bonus.map((b,i)=>`<div class="row"><span class="grow" style="overflow-wrap:anywhere">${esc(b)}</span><button data-del="${i}" aria-label="Xoá">✕</button></div>`).join('')}
  ${e.bonus.length<2?'<div class="row"><input id="bonus" maxlength="120" placeholder="VD: học được mẹo đi nét mới"><button data-bonus>Cộng</button></div>':''}</div>`;
  return h}
@@ -202,7 +256,7 @@ function viewMonth(){const first=month+'-01',last=lastDay(month),p=period(first,
  return h}
 
 function viewSet(){const c=S.config;
- return `<div class="card"><h2>⚙️ Hoạt động</h2><div class="mute">Trọng số càng lớn, điểm càng nhiều. Một ngày luôn quy về 10 điểm. Thay đổi áp dụng từ hôm nay.</div>
+ return `<div class="card"><h2>🔊 Âm thanh</h2><button data-mute class="${c.mute?'':'on'}">${c.mute?'🔇 Tiếng nút đang tắt':'🔔 Tiếng nút đang bật'}</button>${musicBtn()}</div><div class="card"><h2>🎨 Giao diện</h2><div class="row" style="flex-wrap:wrap">${[['lav','💜 Oải hương'],['peach','🍑 Đào cam'],['sakura','🌸 Hoa anh đào'],['galaxy','🌙 Dải ngân hà'],['note','📒 Vở học trò'],['matcha','🍵 Matcha'],['pastel','🍬 Pastel']].map(([k,l])=>`<button data-color="${k}" class="grow ${(['mint','berry','manga','pixel','office','toon','sunset',undefined].includes(c.color)?'lav':c.color)===k?'on':''}">${l}</button>`).join('')}</div></div><div class="card"><h2>⚙️ Hoạt động</h2><div class="mute">Trọng số càng lớn, điểm càng nhiều. Một ngày luôn quy về 10 điểm. Thay đổi áp dụng từ hôm nay.</div>
  ${c.acts.map((a,i)=>`<div class="act"><div class="row"><input id="n${i}" data-f="name" data-i="${i}" value="${esc(a.name)}" maxlength="60" aria-label="Tên"><button data-rm="${i}" aria-label="Xoá hoạt động">✕</button></div>
  <div class="row"><label class="grow">Phút<input type="number" min="1" id="t${i}" data-f="target" data-i="${i}" value="${a.target}"></label><label class="grow">Trọng số<input type="number" min="0.5" step="0.5" id="w${i}" data-f="w" data-i="${i}" value="${a.w}"></label></div></div>`).join('')}
  <button data-new>+ Thêm hoạt động</button></div>
@@ -210,7 +264,7 @@ function viewSet(){const c=S.config;
  <div class="card"><h2>💾 Sao lưu</h2><div class="mute">Điểm chỉ nằm trên máy này. Mỗi tuần bấm Sao chép rồi dán vào Ghi chú.</div><button data-copy>Sao chép dữ liệu</button><input id="restore" placeholder="Dán bản sao lưu vào đây"><button data-restore>Khôi phục</button></div>
  <div class="card"><label>Bài kiểm tra chiếm bao nhiêu % điểm tháng<input type="number" min="0" max="100" id="share" data-share value="${c.testShare}"></label></div>`}
 
-function render(){const f=document.activeElement&&document.activeElement.id;
+function render(){document.documentElement.dataset.c=(['mint','berry','manga','pixel','office','toon','sunset'].includes(S.config.color)?'lav':S.config.color||'lav');const f=document.activeElement&&document.activeElement.id;
  document.getElementById('tabs').innerHTML=[['day','Ngày'],['week','Tuần'],['month','Tháng'],['set','Cài đặt']].map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
  const v=document.getElementById('view');
  if(!ready){v.innerHTML='<div class="card">🐱 Đang lấy điểm của bạn…</div>';return}
@@ -229,6 +283,7 @@ function setTest(k,val){const t={...(S.tests[month]||{}),[k]:val};
  S.tests[month]=t;save('test-'+month,t);render()}
 
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ sound(d.fun==='roast'?'bad':d.fun==='praise'?'good':d.fun==='que'?'magic':'tap');
  if(d.tab){tab=d.tab;render()}
  else if(d.go){sel=addDays(sel,+d.go);render()}
  else if(d.wk){sel=addDays(sel,+d.wk);if(sel>iso(new Date()))sel=iso(new Date());render()}
@@ -242,7 +297,11 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if('copy' in d){const x=JSON.stringify(S);navigator.clipboard.writeText(x).then(()=>status('Đã sao chép ✓'),()=>{document.getElementById('restore').value=x;status('Hãy chọn và chép ô bên dưới')})}
  else if('restore' in d){try{const x=JSON.parse(document.getElementById('restore').value);if(!x.config||!x.days||!x.tests)throw 0;S=x;save('config',S.config);render();status('Đã khôi phục ✓')}catch(e){status('Bản sao lưu không đúng')}}
  else if('poke' in d){poke++;render()}
- else if('why' in d){const t=document.getElementById('why').value.trim();if(t)setDay(e=>e.reason=t)}
+ else if('why' in d){const t=document.getElementById('why').value.trim();if(t){const r=judge(t)[0];sound(r==='bad'?'bad':r==='meh'?'meh':r==='ok'?'good':'tap');setDay(e=>e.reason=t)}}
+ else if(d.color){S.config.color=d.color;save('config',S.config);render()}
+ else if(d.fun){if(d.fun==='que'){const k=iso(new Date());drew=[...k].reduce((a,c)=>a+c.charCodeAt(0),0)%QUE.length}else{const l=d.fun==='roast'?ROAST:PRAISE;let x;do{x=l[Math.random()*l.length|0]}while(x===say);say=x}render()}
+ else if('music' in d){toggleMusic();render()}
+ else if('mute' in d){S.config.mute=!S.config.mute;save('config',S.config);sound('good');render()}
  else if('new' in d)editConfig(c=>c.acts.push({id:'a'+Date.now(),name:'Hoạt động mới',target:30,w:1}))});
 document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
  // chờ cú chạm tiếp theo xong rồi mới vẽ lại
