@@ -1,15 +1,15 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="Sổ điểm"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}</style><title>Sổ điểm của YUU</title>
 <meta name="claude:search" content="Sổ chấm điểm mỗi ngày theo hoạt động có trọng số, tổng kết tuần, tháng và bài kiểm tra tháng. Daily habit score tracker with weekly and monthly summary, cute pastel style, Vietnamese.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#fdf1f7">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f3ec">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Patrick+Hand&family=Playfair+Display:wght@600;700&family=Nunito:wght@500;700;800&display=swap">
 <style>
 /* layout: mobile column, tabs: hôm nay / tuần / tháng / cài đặt */
-:root{--bg:#fdf1f7;--card:#fff;--ink:#4f4468;--mute:#766b8e;--line:#eaddf2;--pink:#f6b8d0;--sun:#ffe9a8;--mint:#b5e8d5;--soft:#fbe4ee;--onpink:#4a2038;color-scheme:light}
+:root{--bg:#f7f3ec;--card:#fffdf9;--ink:#33222f;--mute:#72606b;--line:#e7ddca;--pink:#4a2142;--sun:#ead8a8;--mint:#7f9d89;--soft:#f3e4e0;--onpink:#f5e3b5;color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:500 15px/1.45 Nunito,system-ui,sans-serif}
 .wrap{max-width:460px;margin:auto;padding-block:14px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px}
-h1,h2,.big{font-family:'Baloo 2',Nunito,sans-serif;margin:0;line-height:1.2}
+h1,h2,.big{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.2}
 h1{font-size:22px}h2{font-size:17px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:7px 11px;font-weight:800;min-height:40px}
@@ -29,19 +29,59 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink);flex:none}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal button{padding:2px 0;min-height:46px;font-size:12px;border-radius:12px;line-height:1.25}
 .cal button b{display:block;font-size:13px}
-.hero.g3{background:#d3f2e5!important;border-color:#a8e3cf}.hero.g1{background:#ffd4d4!important;border-color:#f4a6a6}.hero.g1 .mute,.hero.g3 .mute{color:var(--ink)}
-.g3{background:var(--mint)!important;color:#08301f}.g2{background:var(--sun)!important;color:#3d2d00}.g1{background:#f8b4b4!important;color:#5a2030}
+.hero.g3{background:#e8f3c4!important;border-color:#bcd677}.hero.g1{background:#ffd9c7!important;border-color:#f2a285}.hero.g1 .mute,.hero.g3 .mute{color:var(--ink)}
+.g3{background:#b7cdbd!important;color:#14301f}.g2{background:var(--sun)!important;color:#3d2d00}.g1{background:#f9b69c!important;color:#5c2410}
 .check{display:flex;gap:10px;align-items:center}
-html{background:#fdf1f7}
-body{background:linear-gradient(180deg,#fdf1f7,#efe6fb 50%,#e3f2fc) fixed;min-height:100vh}
-.card{border:3px solid #fff;box-shadow:0 4px 0 #e6d3f0}
-.hero{background:linear-gradient(135deg,#fff,#fdf3d6)}
-.bar i{background:linear-gradient(90deg,#a8e3cf,#b4d8f5)}
-h1{color:#a9557f}
-input{background:#fff8fc}
+html{background:#f7f3ec}
+body{background:linear-gradient(180deg,#f7f3ec,#eee5d8) fixed;min-height:100vh}
+h1,h2,.big{font-family:'Playfair Display',Georgia,serif;font-weight:700}
+h1{color:#4a2142}
+.card{border:1px solid #d8c393;box-shadow:0 8px 22px rgba(70,35,55,.09)}
+button{border-width:1px;border-color:#d8c393}
+input,select{border-width:1px;border-color:#d8c393;background:#fbf8f2}
+.hero{background:linear-gradient(135deg,#fffdf9,#f4e9d0)}
+.bar i{background:linear-gradient(90deg,#a88443,#dcc489)}
+.hero.g3{background:#e0e9e1!important;border-color:#7f9d89!important}
+.hero.g1{background:#f0dbd8!important;border-color:#a9606a!important}
+.g3{background:#bdd0c2!important;color:#163020}.g2{background:#ead8a8!important;color:#3f2f08}.g1{background:#d8a4a3!important;color:#3d121b}
+/* bảng màu: ngà, tím mận, vàng champagne */
+:root{--bg:#f7f3ee;--card:#fffdfa;--ink:#2f2436;--mute:#756a78;--line:#e6ddd2;--pink:#4b2e4f;--onpink:#f6e7c8;--sun:#ead8ae;--mint:#8fa995;--soft:#f0e4e2}
+html,body{background:#f7f3ee}
+.card{border:1px solid #dccba6;box-shadow:0 8px 24px rgba(75,46,79,.08)}
+.hero{background:linear-gradient(135deg,#fffdfa,#f5ecd9)}
+button{border-width:1px}
+input{background:#fbf8f3;border-width:1px}
+input[type=checkbox]{accent-color:#4b2e4f}
+h1{color:#4b2e4f}
+.bar i{background:linear-gradient(90deg,#b99a5b,#d9c08a)}
+.hero.g3{background:#e3ebe2!important;border-color:#8fa995}
+.hero.g1{background:#f0dcdc!important;border-color:#a8606a}
+.g3{background:#c5d5c6!important;color:#223426}
+.g2{background:#ead8ae!important;color:#46361a}
+.g1{background:#d9a5a8!important;color:#4a1620}
+/* dâu sữa */
+:root{--bg:#fff6f0;--card:#fffdfb;--ink:#6b4150;--mute:#96707c;--line:#ffdfe3;--pink:#ffadc0;--sun:#ffe3a3;--mint:#bfe8d0;--soft:#ffe9ec;--onpink:#5c2135}
+html{background:#fff6f0}
+body{background:radial-gradient(#ffd3dc 3.5px,transparent 4px) 0 0/34px 34px,radial-gradient(#ffe3b8 3.5px,transparent 4px) 17px 17px/34px 34px,#fff6f0}
+h1{color:#c4486c;background:#fffdfb;border-radius:999px;padding:4px 12px;border:2px dashed #ffadc0;font-size:18px;white-space:nowrap}
+#status{font-size:11px;text-align:right}
+h1::before{content:"🎀 "}
+#status{background:#fffdfb;border-radius:999px;padding:2px 8px}
+.card{border:2px dashed #ffbdcb;box-shadow:0 0 0 5px #fffdfb,0 7px 0 5px #ffd9e0;margin:5px;border-radius:24px}
+h2{color:#a8455f}
+button{border-radius:999px;border-color:#ffd0d9;box-shadow:0 3px 0 #ffd0d9}
+button:active{transform:translateY(3px);box-shadow:none}
+button.on{background:#ffadc0;border-color:#f58aa3;box-shadow:0 3px 0 #f58aa3}
+[data-poke]{box-shadow:none}
+.cal button{border-radius:14px;box-shadow:none}
+input{background:#fff8f6;border-radius:999px}
+.hero{background:#fff3d9}
+.bar{background:#ffe9ec}
+.bar i{background:repeating-linear-gradient(45deg,#ffadc0 0 8px,#ffc6d3 8px 16px)}
+.act{border-top:2px dotted #ffbdcb}
 </style>
-</head><body><div class="wrap">
-  <div class="row"><h1 class="grow">Sổ điểm của YUU ✏️</h1><span class="mute" id="status">Đang mở sổ…</span></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@500;700;800&display=swap"></head><body><div class="wrap">
+  <div class="row"><h1 class="grow">Sổ điểm của YUU</h1><span class="mute" id="status">Đang mở sổ…</span></div>
   <div class="tabs" id="tabs"></div>
   <main id="view" style="display:flex;flex-direction:column;gap:12px"></main>
 </div>
@@ -101,11 +141,30 @@ async function save(id,data){
 const status=t=>document.getElementById('status').textContent=t;
 function setDay(fn){const e=day(sel);fn(e);if(sel===iso(new Date())||!e.acts)e.acts=S.config.acts;S.days[sel]=e;save('day-'+sel,e);render()}
 
+const TALK={
+ g3:['Ủa ai đây? Họa sĩ truyện tranh tương lai hả?','Đỉnh quá, cây bút cũng phải nể!','Hôm nay chăm tới mức con mèo hoảng.','Giữ kiểu này thì công ty truyện phải xếp hàng nha.','Quá dữ! Cho phép tự hào 5 phút.'],
+ g2:['Cũng được, nhưng đừng vội vênh.','Nửa nạc nửa mỡ. Thêm một mục nữa đi!','Ổn đó, mà tui biết bạn làm được hơn.','Cây bút hỏi: còn em thì sao?'],
+ g1:['Ủa? Cả ngày làm gì vậy bạn ơi?','Giấy vẽ đang khóc vì bị bỏ rơi.','Line Artist mà chưa thấy line đâu hết trơn.','Điểm này con mèo nhìn còn lắc đầu.','Lướt điện thoại thì giỏi, cầm bút thì trốn ha?'],
+ wait:['Ngày còn dài, chưa mắng đâu. Làm đi!','Tui đang ngồi canh đó nha.','Vẽ 15 phút thôi, rồi tính tiếp.','Cây bút đang đợi bạn kìa.']};
+let poke=0;
+const talk=(m,k)=>TALK[m][(+k.slice(8)+poke)%TALK[m].length];
+function judge(text){const x=' '+text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()+' ',has=l=>l.some(w=>x.includes(' '+w+' '));
+ if(has(['muốn chết','không muốn sống','tự tử','tự làm đau']))return ['soft','Tui không mắng đâu. Bạn đang nặng lòng lắm phải không? Hãy nói với người thân hoặc một người bạn tin ngay hôm nay. Nếu thấy không an toàn, gọi 115.'];
+ if(has(['bệnh','ốm','sốt','đau','cảm','khám','viện','cấp cứu','tai nạn','đám tang','đám cưới','mất điện','cúp điện','hư máy','hỏng máy','tăng ca','việc gia đình','kiệt sức']))return ['ok','Lý do chấp nhận được. Nghỉ ngơi cho khỏe, mai làm lại nha.'];
+ if(has(['lười','quên','lướt','game','phim','ngủ quên','ngủ nướng','hứng','mood','chán','đi chơi','để mai']))return ['bad','BÁC ĐƠN! Cái này là viện cớ nha. Công ty truyện không nhận "em hết hứng" đâu. Mai vẽ bù 30 phút!'];
+ if(x.trim().split(' ').length<4)return ['bad','Giải trình gì ngắn ngủn vậy? Viết đàng hoàng lại coi!'];
+ return ['meh','Tạm nghe, nhưng tui chưa bị thuyết phục. Mai chứng minh bằng điểm đi.']}
+function reasonBox(e){const r=e.reason?judge(e.reason):null;
+ return `<div class="card ${r&&r[0]==='bad'?'hero g1':''}" style="flex-direction:column;align-items:stretch"><h2>📝 Giải trình: sao điểm thấp vậy?</h2><input id="why" maxlength="200" value="${esc(e.reason||'')}" placeholder="Khai thật đi..."><button data-why>Nộp giải trình</button>${r?`<div role="status"><b>${{ok:'🤝',bad:'😤',meh:'🤨',soft:'🫂'}[r[0]]} ${r[1]}</b></div>`:''}</div>`}
+
 function viewDay(){const e=day(sel),v=score(sel),[face,msg]=e.type==='rest'?['😴','Chủ nhật nghỉ ngơi. Không tính vào trung bình.']:e.type==='client'?['🤑','Có khách, có tiền. Nhận 5 điểm khuyến khích!']:(sel<iso(new Date())&&v<5)?['😡','Dưới 5 điểm. Ngày này bạn bỏ lỡ nhiều quá.']:cheer(v),today=iso(new Date());
  const tone=e.type!=='normal'?'':v>8?'g3':(sel<today&&v<5)?'g1':'';
  let h=`<div class="row"><button data-go="-1" aria-label="Ngày trước">‹</button><h2 class="grow" style="text-align:center">${sel===today?'Hôm nay · ':''}${vn(sel)}</h2><button data-go="1" aria-label="Ngày sau" ${sel>=today?'disabled':''}>›</button></div>
- <div class="card hero ${tone}"><div style="font-size:56px">${face}</div><div class="grow" style="flex:1"><div class="big">${fmt(v)}<span class="mute"> / 10 điểm</span></div><div class="bar"><i style="width:${Math.min(100,v*10)}%"></i></div><div class="mute">${msg}</div></div></div>
+ <div class="card hero ${tone}"><button data-poke aria-label="Chọc mèo" style="font-size:56px;border:0;background:none;padding:0;line-height:1.1">${face}</button><div class="grow" style="flex:1"><div class="big">${fmt(v)}<span class="mute"> / 10 điểm</span></div><div class="bar"><i style="width:${Math.min(100,v*10)}%"></i></div><div class="mute">${e.type!=='normal'?msg:talk(v>8?'g3':(sel<today||new Date().getHours()>=21)?(v<5?'g1':'g2'):'wait',sel)}</div></div></div>
  <div class="row">${[['normal','Ngày thường'],['client','Có khách'],['rest','Nghỉ']].map(([k,l])=>`<button class="grow ${e.type===k?'on':''}" data-type="${k}">${l}</button>`).join('')}</div>`;
+ const y=addDays(today,-1);
+ if(sel===today&&y>=start()&&day(y).type==='normal'&&score(y)<5&&!day(y).reason)h+=`<button data-pick="${y}" class="on">😡 Hôm qua được ${fmt(score(y))} điểm. Vào giải trình!</button>`;
+ if(e.type==='normal'&&v<5&&(sel<today||new Date().getHours()>=21))h+=reasonBox(e);
  if(e.type==='normal'){const list=acts(sel,e);let tot=list.filter(a=>!a.optional||e.tattooOn).reduce((s,a)=>s+a.w,0);
   h+='<div class="card">';
   if(list.some(a=>a.optional))h+=`<label class="check"><input type="checkbox" id="tat" ${e.tattooOn?'checked':''}>Hôm nay có tập xăm (tự chia lại điểm)</label>`;
@@ -182,6 +241,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  else if(d.rm){if(S.config.acts.length>1){if(b.textContent!=='Xoá?'){b.textContent='Xoá?';return}editConfig(c=>c.acts.splice(+d.rm,1))}}
  else if('copy' in d){const x=JSON.stringify(S);navigator.clipboard.writeText(x).then(()=>status('Đã sao chép ✓'),()=>{document.getElementById('restore').value=x;status('Hãy chọn và chép ô bên dưới')})}
  else if('restore' in d){try{const x=JSON.parse(document.getElementById('restore').value);if(!x.config||!x.days||!x.tests)throw 0;S=x;save('config',S.config);render();status('Đã khôi phục ✓')}catch(e){status('Bản sao lưu không đúng')}}
+ else if('poke' in d){poke++;render()}
+ else if('why' in d){const t=document.getElementById('why').value.trim();if(t)setDay(e=>e.reason=t)}
  else if('new' in d)editConfig(c=>c.acts.push({id:'a'+Date.now(),name:'Hoạt động mới',target:30,w:1}))});
 document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
  // chờ cú chạm tiếp theo xong rồi mới vẽ lại
